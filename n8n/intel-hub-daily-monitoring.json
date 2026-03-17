@@ -55,10 +55,10 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $env.BACKEND_BASE_URL }}/ingest/source",
+        "url": "https://intel-hub-backend-production.up.railway.app/ingest/source",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\"source_name\":\"google_alerts\",\"source_type\":\"alert\",\"source_url\":\"{{$env.GOOGLE_ALERTS_RSS_URL}}\",\"payload\":{\"rss_url\":\"{{$env.GOOGLE_ALERTS_RSS_URL}}\"}}",
+        "jsonBody": "={\"source_name\":\"google_alerts\",\"source_type\":\"alert\",\"source_url\":\"\",\"payload\":{\"rss_url\":\"\"}}",
         "options": {
           "timeout": 60000
         }
@@ -75,10 +75,10 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $env.BACKEND_BASE_URL }}/ingest/source",
+        "url": "https://intel-hub-backend-production.up.railway.app/ingest/source",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\"source_name\":\"talkwalker_alerts\",\"source_type\":\"alert\",\"source_url\":\"{{$env.TALKWALKER_RSS_URL}}\",\"payload\":{\"rss_url\":\"{{$env.TALKWALKER_RSS_URL}}\"}}",
+        "jsonBody": "={\"source_name\":\"talkwalker_alerts\",\"source_type\":\"alert\",\"source_url\":\"\",\"payload\":{\"rss_url\":\"\"}}",
         "options": {
           "timeout": 60000
         }
@@ -95,7 +95,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $env.BACKEND_BASE_URL }}/ingest/source",
+        "url": "https://intel-hub-backend-production.up.railway.app/ingest/source",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={\"source_name\":\"sec_edgar\",\"source_type\":\"regulatory\",\"payload\":{\"company\":\"intel\",\"filing_type\":\"10-K\",\"limit\":2}}",
@@ -115,7 +115,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $env.BACKEND_BASE_URL }}/ingest/source",
+        "url": "https://intel-hub-backend-production.up.railway.app/ingest/source",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={\"source_name\":\"sec_edgar\",\"source_type\":\"regulatory\",\"payload\":{\"company\":\"amd\",\"filing_type\":\"8-K\",\"limit\":3}}",
@@ -135,7 +135,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $env.BACKEND_BASE_URL }}/ingest/source",
+        "url": "https://intel-hub-backend-production.up.railway.app/ingest/source",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={\"source_name\":\"sec_edgar\",\"source_type\":\"regulatory\",\"payload\":{\"company\":\"nvidia\",\"filing_type\":\"10-Q\",\"limit\":2}}",
@@ -155,7 +155,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $env.BACKEND_BASE_URL }}/ingest/source",
+        "url": "https://intel-hub-backend-production.up.railway.app/ingest/source",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={\"source_name\":\"sec_edgar\",\"source_type\":\"regulatory\",\"payload\":{\"company\":\"qualcomm\",\"limit\":2}}",
@@ -175,10 +175,10 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $env.BACKEND_BASE_URL }}/ingest/apify",
+        "url": "https://intel-hub-backend-production.up.railway.app/ingest/apify",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\"source_type\":\"api\",\"payload\":{\"actor_id\":\"{{$env.APIFY_ACTOR_ID_COMPETITOR}}\",\"max_items\":25}}",
+        "jsonBody": "={\"source_type\":\"api\",\"payload\":{\"actor_id\":\"\",\"max_items\":25}}",
         "options": {
           "timeout": 120000
         }
@@ -195,7 +195,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $env.BACKEND_BASE_URL }}/classify",
+        "url": "https://intel-hub-backend-production.up.railway.app/classify",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={\"run_recent\":true,\"limit\":100}",
@@ -215,7 +215,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $env.BACKEND_BASE_URL }}/radar/run",
+        "url": "https://intel-hub-backend-production.up.railway.app/radar/run",
         "options": {
           "timeout": 120000
         }
@@ -245,7 +245,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $env.BACKEND_BASE_URL }}/n8n/webhook/daily-monitoring",
+        "url": "https://intel-hub-backend-production.up.railway.app/n8n/webhook/daily-monitoring",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ $json }}",

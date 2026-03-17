@@ -54,7 +54,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $env.BACKEND_BASE_URL }}/radar/run",
+        "url": "https://intel-hub-backend-production.up.railway.app/radar/run",
         "options": {
           "timeout": 120000
         }
@@ -71,7 +71,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $env.BACKEND_BASE_URL }}/journey/run",
+        "url": "https://intel-hub-backend-production.up.railway.app/journey/run",
         "options": {
           "timeout": 120000
         }
@@ -88,7 +88,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $env.BACKEND_BASE_URL }}/classify",
+        "url": "https://intel-hub-backend-production.up.railway.app/classify",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={\"run_recent\":true,\"limit\":100}",
@@ -108,7 +108,7 @@
     {
       "parameters": {
         "method": "GET",
-        "url": "={{ $env.BACKEND_BASE_URL }}/reports/benchmark",
+        "url": "https://intel-hub-backend-production.up.railway.app/reports/benchmark",
         "options": {
           "timeout": 120000
         }
@@ -125,7 +125,7 @@
     {
       "parameters": {
         "method": "GET",
-        "url": "={{ $env.BACKEND_BASE_URL }}/reports/latest/markdown",
+        "url": "https://intel-hub-backend-production.up.railway.app/reports/latest/markdown",
         "options": {
           "timeout": 60000
         }
@@ -142,7 +142,7 @@
     {
       "parameters": {
         "method": "GET",
-        "url": "={{ $env.BACKEND_BASE_URL }}/reports/latest/csv",
+        "url": "https://intel-hub-backend-production.up.railway.app/reports/latest/csv",
         "options": {
           "timeout": 60000
         }
@@ -159,7 +159,7 @@
     {
       "parameters": {
         "method": "GET",
-        "url": "={{ $env.BACKEND_BASE_URL }}/reports/opportunities?limit=15",
+        "url": "https://intel-hub-backend-production.up.railway.app/reports/opportunities?limit=15",
         "options": {
           "timeout": 60000
         }
@@ -176,7 +176,7 @@
     {
       "parameters": {
         "method": "GET",
-        "url": "={{ $env.BACKEND_BASE_URL }}/changes",
+        "url": "https://intel-hub-backend-production.up.railway.app/changes",
         "options": {
           "timeout": 60000
         }
@@ -193,7 +193,7 @@
     {
       "parameters": {
         "method": "GET",
-        "url": "={{ $env.BACKEND_BASE_URL }}/signals",
+        "url": "https://intel-hub-backend-production.up.railway.app/signals",
         "options": {
           "timeout": 60000
         }
@@ -223,7 +223,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $env.BACKEND_BASE_URL }}/n8n/webhook/weekly-digest",
+        "url": "https://intel-hub-backend-production.up.railway.app/n8n/webhook/weekly-digest",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ $json }}",

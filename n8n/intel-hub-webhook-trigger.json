@@ -34,7 +34,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $env.BACKEND_BASE_URL }}/ingest/source",
+        "url": "https://intel-hub-backend-production.up.railway.app/ingest/source",
         "authentication": "none",
         "sendBody": true,
         "specifyBody": "json",

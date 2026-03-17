@@ -51,7 +51,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $env.BACKEND_BASE_URL }}/ingest/reddit",
+        "url": "https://intel-hub-backend-production.up.railway.app/ingest/reddit",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={\"source_type\":\"community\",\"payload\":{\"subreddit\":\"hardware\",\"listing\":\"top\",\"limit\":25,\"time_filter\":\"week\"}}",
@@ -71,7 +71,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $env.BACKEND_BASE_URL }}/ingest/reddit",
+        "url": "https://intel-hub-backend-production.up.railway.app/ingest/reddit",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={\"source_type\":\"community\",\"payload\":{\"subreddit\":\"sysadmin\",\"listing\":\"new\",\"limit\":20}}",
@@ -91,7 +91,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $env.BACKEND_BASE_URL }}/ingest/reddit",
+        "url": "https://intel-hub-backend-production.up.railway.app/ingest/reddit",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={\"source_type\":\"community\",\"payload\":{\"subreddit\":\"intel\",\"listing\":\"top\",\"limit\":15,\"time_filter\":\"week\"}}",
@@ -111,7 +111,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $env.BACKEND_BASE_URL }}/classify",
+        "url": "https://intel-hub-backend-production.up.railway.app/classify",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={\"run_recent\":true,\"limit\":60}",
@@ -131,7 +131,7 @@
     {
       "parameters": {
         "method": "GET",
-        "url": "={{ $env.BACKEND_BASE_URL }}/signals",
+        "url": "https://intel-hub-backend-production.up.railway.app/signals",
         "options": {
           "timeout": 60000
         }
@@ -161,7 +161,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "={{ $env.BACKEND_BASE_URL }}/n8n/webhook/community-signals",
+        "url": "https://intel-hub-backend-production.up.railway.app/n8n/webhook/community-signals",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ $json }}",
