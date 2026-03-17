@@ -25,17 +25,18 @@ async def run_radar(db: Session) -> dict:
             continue
 
         previous = _previous_record(db, record)
-        previous_text = previous.evidence_text if previous else ""
+        previous_text = previous.evidence_text if previous else ''
+        evidence_strength = record.evidence_strength.value if hasattr(record.evidence_strength, 'value') else str(record.evidence_strength or 'medium')
         context = {
-            "competitor": record.competitor,
-            "theme": record.theme,
-            "role": record.role,
-            "signal_type": record.signal_type,
-            "evidence_strength": record.evidence_strength.value,
-            "current_evidence_text": record.evidence_text,
-            "previous_evidence_text": previous_text,
-            "captured_at": record.captured_at,
-            "corroboration": 2,
+            'competitor': record.competitor,
+            'theme': record.theme,
+            'role': record.role,
+            'signal_type': record.signal_type,
+            'evidence_strength': evidence_strength,
+            'current_evidence_text': record.evidence_text,
+            'previous_evidence_text': previous_text,
+            'captured_at': record.captured_at,
+            'corroboration': 2,
         }
         significance = await score_change_significance(context)
 
@@ -49,15 +50,15 @@ async def run_radar(db: Session) -> dict:
             normalized_record_id=record.id,
             competitor=record.competitor,
             change_summary=change_summary,
-            significance_score=significance["significance_score"],
+            significance_score=significance['significance_score'],
             detected_at=datetime.utcnow(),
         )
 
-        if significance.get("implication_for_intel"):
-            record.implication_for_intel = significance["implication_for_intel"]
+        if significance.get('implication_for_intel'):
+            record.implication_for_intel = significance['implication_for_intel']
         record.change_detected = True
         db.add(event)
         generated += 1
 
     db.commit()
-    return {"generated_events": generated}
+    return {'generated_events': generated}

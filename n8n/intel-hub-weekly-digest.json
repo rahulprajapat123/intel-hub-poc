@@ -1,0 +1,386 @@
+{
+  "name": "Intel Hub - Weekly Digest",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "weekly-schedule",
+      "name": "Weekly Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "run_id",
+              "value": "={{ $execution.id }}"
+            },
+            {
+              "name": "started_at",
+              "value": "={{ $now.toISO() }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "weekly-context",
+      "name": "Set Weekly Context",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.BACKEND_BASE_URL }}/radar/run",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "weekly-radar",
+      "name": "Run Radar",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.BACKEND_BASE_URL }}/journey/run",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "weekly-journey",
+      "name": "Run Journey",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.BACKEND_BASE_URL }}/classify",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"run_recent\":true,\"limit\":100}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "weekly-classify",
+      "name": "Classify Recent",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.BACKEND_BASE_URL }}/reports/benchmark",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "weekly-benchmark",
+      "name": "Generate Benchmark Report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.BACKEND_BASE_URL }}/reports/latest/markdown",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "weekly-markdown",
+      "name": "Fetch Markdown Report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1180,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.BACKEND_BASE_URL }}/reports/latest/csv",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "weekly-csv",
+      "name": "Fetch CSV Report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1180,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.BACKEND_BASE_URL }}/reports/opportunities?limit=15",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "weekly-opps",
+      "name": "Fetch Opportunities",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1180,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.BACKEND_BASE_URL }}/changes",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "weekly-changes",
+      "name": "Fetch Changes",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1180,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.BACKEND_BASE_URL }}/signals",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "weekly-signals",
+      "name": "Fetch Signals",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1180,
+        680
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const opportunities = $item(0).$node['Fetch Opportunities'].json?.opportunities || [];\nconst changes = $item(0).$node['Fetch Changes'].json?.items || [];\nconst themes = $item(0).$node['Fetch Signals'].json?.themes || [];\nconst markdown = $item(0).$node['Fetch Markdown Report'].json || '';\nconst csv = $item(0).$node['Fetch CSV Report'].json || '';\nreturn [{ json: {\n  run_id: $item(0).$node['Set Weekly Context'].json.run_id,\n  workflow_name: 'weekly-intelligence-digest',\n  trigger_source: 'cron',\n  status: 'completed',\n  started_at: $item(0).$node['Set Weekly Context'].json.started_at,\n  finished_at: new Date().toISOString(),\n  stats: {\n    changes_count: changes.length,\n    signal_themes_count: themes.length,\n    opportunities_count: opportunities.length,\n  },\n  metadata: {\n    benchmark_report_id: $item(0).$node['Generate Benchmark Report'].json?.id || null,\n    markdown_preview: typeof markdown === 'string' ? markdown.slice(0, 140) : '',\n    csv_preview: typeof csv === 'string' ? csv.slice(0, 140) : '',\n  },\n} }];"
+      },
+      "id": "weekly-log-payload",
+      "name": "Build Weekly Log",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1400,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.BACKEND_BASE_URL }}/n8n/webhook/weekly-digest",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "weekly-log-run",
+      "name": "Log Weekly Run",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1620,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Weekly Schedule": {
+      "main": [
+        [
+          {
+            "node": "Set Weekly Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Weekly Context": {
+      "main": [
+        [
+          {
+            "node": "Run Radar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Radar": {
+      "main": [
+        [
+          {
+            "node": "Run Journey",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Journey": {
+      "main": [
+        [
+          {
+            "node": "Classify Recent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify Recent": {
+      "main": [
+        [
+          {
+            "node": "Generate Benchmark Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Benchmark Report": {
+      "main": [
+        [
+          {
+            "node": "Fetch Markdown Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Markdown Report": {
+      "main": [
+        [
+          {
+            "node": "Fetch CSV Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch CSV Report": {
+      "main": [
+        [
+          {
+            "node": "Fetch Opportunities",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Opportunities": {
+      "main": [
+        [
+          {
+            "node": "Fetch Changes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Changes": {
+      "main": [
+        [
+          {
+            "node": "Fetch Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Signals": {
+      "main": [
+        [
+          {
+            "node": "Build Weekly Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Weekly Log": {
+      "main": [
+        [
+          {
+            "node": "Log Weekly Run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "versionId": "1"
+}

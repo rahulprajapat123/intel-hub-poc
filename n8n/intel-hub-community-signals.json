@@ -1,0 +1,280 @@
+{
+  "name": "Intel Hub - Community Signals",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 12,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "community-schedule",
+      "name": "Community Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "run_id",
+              "value": "={{ $execution.id }}"
+            },
+            {
+              "name": "started_at",
+              "value": "={{ $now.toISO() }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "community-context",
+      "name": "Set Community Context",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.BACKEND_BASE_URL }}/ingest/reddit",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"source_type\":\"community\",\"payload\":{\"subreddit\":\"hardware\",\"listing\":\"top\",\"limit\":25,\"time_filter\":\"week\"}}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "reddit-hardware",
+      "name": "Ingest Reddit Hardware",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.BACKEND_BASE_URL }}/ingest/reddit",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"source_type\":\"community\",\"payload\":{\"subreddit\":\"sysadmin\",\"listing\":\"new\",\"limit\":20}}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "reddit-sysadmin",
+      "name": "Ingest Reddit Sysadmin",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.BACKEND_BASE_URL }}/ingest/reddit",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"source_type\":\"community\",\"payload\":{\"subreddit\":\"intel\",\"listing\":\"top\",\"limit\":15,\"time_filter\":\"week\"}}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "reddit-intel",
+      "name": "Ingest Reddit Intel",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.BACKEND_BASE_URL }}/classify",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"run_recent\":true,\"limit\":60}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "community-classify",
+      "name": "Classify Community Records",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.BACKEND_BASE_URL }}/signals",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "community-signals",
+      "name": "Fetch Signal Clusters",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1180,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const subreddits = ['hardware', 'sysadmin', 'intel'];\nconst ingested = [\n  $item(0).$node['Ingest Reddit Hardware'].json?.normalized_count || 0,\n  $item(0).$node['Ingest Reddit Sysadmin'].json?.normalized_count || 0,\n  $item(0).$node['Ingest Reddit Intel'].json?.normalized_count || 0,\n].reduce((sum, n) => sum + n, 0);\nreturn [{ json: {\n  run_id: $item(0).$node['Set Community Context'].json.run_id,\n  workflow_name: 'community-signals',\n  trigger_source: 'cron',\n  status: 'completed',\n  started_at: $item(0).$node['Set Community Context'].json.started_at,\n  finished_at: new Date().toISOString(),\n  stats: {\n    subreddits,\n    records_ingested: ingested,\n    records_classified: $item(0).$node['Classify Community Records'].json?.updated_count || 0,\n  },\n  metadata: {\n    theme_count: ($item(0).$node['Fetch Signal Clusters'].json?.themes || []).length,\n  },\n} }];"
+      },
+      "id": "community-log-payload",
+      "name": "Build Community Log",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1400,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.BACKEND_BASE_URL }}/n8n/webhook/community-signals",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "community-log-run",
+      "name": "Log Community Run",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1620,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Community Schedule": {
+      "main": [
+        [
+          {
+            "node": "Set Community Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Community Context": {
+      "main": [
+        [
+          {
+            "node": "Ingest Reddit Hardware",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ingest Reddit Hardware": {
+      "main": [
+        [
+          {
+            "node": "Ingest Reddit Sysadmin",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ingest Reddit Sysadmin": {
+      "main": [
+        [
+          {
+            "node": "Ingest Reddit Intel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ingest Reddit Intel": {
+      "main": [
+        [
+          {
+            "node": "Classify Community Records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify Community Records": {
+      "main": [
+        [
+          {
+            "node": "Fetch Signal Clusters",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Signal Clusters": {
+      "main": [
+        [
+          {
+            "node": "Build Community Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Community Log": {
+      "main": [
+        [
+          {
+            "node": "Log Community Run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "versionId": "1"
+}

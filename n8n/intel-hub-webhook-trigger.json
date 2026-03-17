@@ -34,7 +34,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "=https://your-backend-url.com/ingest/source",
+        "url": "={{ $env.BACKEND_BASE_URL }}/ingest/source",
         "authentication": "none",
         "sendBody": true,
         "specifyBody": "json",
@@ -53,7 +53,7 @@
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={\n  \"status\": \"success\",\n  \"message\": \"SEC EDGAR data fetched successfully\",\n  \"run_id\": \"{{ $node[\"Parse Input\"].json.run_id }}\",\n  \"company\": \"{{ $node[\"Parse Input\"].json.company }}\",\n  \"filing_type\": \"{{ $node[\"Parse Input\"].json.filing_type }}\",\n  \"records_created\": {{ $json.records_created || 0 }},\n  \"timestamp\": \"{{ $node[\"Parse Input\"].json.timestamp }}\"\n}",
+        "responseBody": "={\n  \"status\": \"success\",\n  \"message\": \"SEC EDGAR data fetched successfully\",\n  \"run_id\": \"{{ $node[\"Parse Input\"].json.run_id }}\",\n  \"company\": \"{{ $node[\"Parse Input\"].json.company }}\",\n  \"filing_type\": \"{{ $node[\"Parse Input\"].json.filing_type }}\",\n  \"records_created\": {{ $json.record_count || 0 }},\n  \"records_normalized\": {{ $json.normalized_count || 0 }},\n  \"timestamp\": \"{{ $node[\"Parse Input\"].json.timestamp }}\"\n}",
         "options": {}
       },
       "id": "webhook-response",

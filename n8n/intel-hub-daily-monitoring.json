@@ -1,0 +1,408 @@
+{
+  "name": "Intel Hub - Daily Monitoring",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 6,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "daily-schedule",
+      "name": "Daily Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "run_id",
+              "value": "={{ $execution.id }}"
+            },
+            {
+              "name": "workflow_name",
+              "value": "daily-competitor-monitoring"
+            },
+            {
+              "name": "started_at",
+              "value": "={{ $now.toISO() }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "daily-context",
+      "name": "Set Daily Context",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.BACKEND_BASE_URL }}/ingest/source",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"source_name\":\"google_alerts\",\"source_type\":\"alert\",\"source_url\":\"{{$env.GOOGLE_ALERTS_RSS_URL}}\",\"payload\":{\"rss_url\":\"{{$env.GOOGLE_ALERTS_RSS_URL}}\"}}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "google-alerts",
+      "name": "Ingest Google Alerts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.BACKEND_BASE_URL }}/ingest/source",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"source_name\":\"talkwalker_alerts\",\"source_type\":\"alert\",\"source_url\":\"{{$env.TALKWALKER_RSS_URL}}\",\"payload\":{\"rss_url\":\"{{$env.TALKWALKER_RSS_URL}}\"}}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "talkwalker-alerts",
+      "name": "Ingest Talkwalker Alerts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.BACKEND_BASE_URL }}/ingest/source",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"source_name\":\"sec_edgar\",\"source_type\":\"regulatory\",\"payload\":{\"company\":\"intel\",\"filing_type\":\"10-K\",\"limit\":2}}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "sec-intel",
+      "name": "Fetch Intel SEC",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.BACKEND_BASE_URL }}/ingest/source",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"source_name\":\"sec_edgar\",\"source_type\":\"regulatory\",\"payload\":{\"company\":\"amd\",\"filing_type\":\"8-K\",\"limit\":3}}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "sec-amd",
+      "name": "Fetch AMD SEC",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.BACKEND_BASE_URL }}/ingest/source",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"source_name\":\"sec_edgar\",\"source_type\":\"regulatory\",\"payload\":{\"company\":\"nvidia\",\"filing_type\":\"10-Q\",\"limit\":2}}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "sec-nvidia",
+      "name": "Fetch Nvidia SEC",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        600
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.BACKEND_BASE_URL }}/ingest/source",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"source_name\":\"sec_edgar\",\"source_type\":\"regulatory\",\"payload\":{\"company\":\"qualcomm\",\"limit\":2}}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "sec-qualcomm",
+      "name": "Fetch Qualcomm SEC",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        720
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.BACKEND_BASE_URL }}/ingest/apify",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"source_type\":\"api\",\"payload\":{\"actor_id\":\"{{$env.APIFY_ACTOR_ID_COMPETITOR}}\",\"max_items\":25}}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "apify-ingest",
+      "name": "Ingest Apify Dataset",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.BACKEND_BASE_URL }}/classify",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"run_recent\":true,\"limit\":100}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "daily-classify",
+      "name": "Classify Recent Records",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1180,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.BACKEND_BASE_URL }}/radar/run",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "daily-radar",
+      "name": "Run Radar",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1400,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const counts = [\n  $item(0).$node['Ingest Google Alerts'].json?.normalized_count || 0,\n  $item(0).$node['Ingest Talkwalker Alerts'].json?.normalized_count || 0,\n  $item(0).$node['Fetch Intel SEC'].json?.normalized_count || 0,\n  $item(0).$node['Fetch AMD SEC'].json?.normalized_count || 0,\n  $item(0).$node['Fetch Nvidia SEC'].json?.normalized_count || 0,\n  $item(0).$node['Fetch Qualcomm SEC'].json?.normalized_count || 0,\n  $item(0).$node['Ingest Apify Dataset'].json?.normalized_count || 0,\n];\nreturn [{\n  json: {\n    run_id: $item(0).$node['Set Daily Context'].json.run_id,\n    workflow_name: 'daily-competitor-monitoring',\n    trigger_source: 'cron',\n    status: 'completed',\n    started_at: $item(0).$node['Set Daily Context'].json.started_at,\n    finished_at: new Date().toISOString(),\n    stats: {\n      sources_attempted: 7,\n      sources_succeeded: counts.filter((n) => n >= 0).length,\n      records_normalized: counts.reduce((sum, n) => sum + n, 0),\n      records_classified: $item(0).$node['Classify Recent Records'].json?.updated_count || 0,\n      radar_events_generated: $item(0).$node['Run Radar'].json?.generated_events || 0,\n    },\n    errors: [],\n    metadata: {\n      window: 'last_24h',\n      sec_companies: ['intel', 'amd', 'nvidia', 'qualcomm'],\n    },\n  },\n}];"
+      },
+      "id": "daily-log-payload",
+      "name": "Build Daily Log",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1620,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.BACKEND_BASE_URL }}/n8n/webhook/daily-monitoring",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "daily-log-run",
+      "name": "Log Daily Run",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1840,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Daily Schedule": {
+      "main": [
+        [
+          {
+            "node": "Set Daily Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Daily Context": {
+      "main": [
+        [
+          {
+            "node": "Ingest Google Alerts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ingest Google Alerts": {
+      "main": [
+        [
+          {
+            "node": "Ingest Talkwalker Alerts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ingest Talkwalker Alerts": {
+      "main": [
+        [
+          {
+            "node": "Fetch Intel SEC",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Intel SEC": {
+      "main": [
+        [
+          {
+            "node": "Fetch AMD SEC",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch AMD SEC": {
+      "main": [
+        [
+          {
+            "node": "Fetch Nvidia SEC",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Nvidia SEC": {
+      "main": [
+        [
+          {
+            "node": "Fetch Qualcomm SEC",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Qualcomm SEC": {
+      "main": [
+        [
+          {
+            "node": "Ingest Apify Dataset",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ingest Apify Dataset": {
+      "main": [
+        [
+          {
+            "node": "Classify Recent Records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify Recent Records": {
+      "main": [
+        [
+          {
+            "node": "Run Radar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Radar": {
+      "main": [
+        [
+          {
+            "node": "Build Daily Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Daily Log": {
+      "main": [
+        [
+          {
+            "node": "Log Daily Run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "versionId": "1"
+}

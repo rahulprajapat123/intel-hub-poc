@@ -77,7 +77,7 @@ class OpenAIClient:
         return result
 
     async def score_change(self, context: dict) -> dict:
-        system_prompt, user_prompt = compose_prompt("change_significance.md", json.dumps(context, ensure_ascii=False))
+        system_prompt, user_prompt = compose_prompt("change_significance.md", json.dumps(context, ensure_ascii=False, default=str))
         try:
             result = await self._chat_json(system_prompt=system_prompt, user_prompt=user_prompt)
         except Exception:
@@ -91,7 +91,7 @@ class OpenAIClient:
         return result
 
     async def rank_opportunities(self, context: dict) -> dict:
-        system_prompt, user_prompt = compose_prompt("opportunity_ranking.md", json.dumps(context, ensure_ascii=False))
+        system_prompt, user_prompt = compose_prompt("opportunity_ranking.md", json.dumps(context, ensure_ascii=False, default=str))
         try:
             result = await self._chat_json(system_prompt=system_prompt, user_prompt=user_prompt)
         except Exception:
@@ -115,7 +115,7 @@ class OpenAIClient:
             "question": question,
             "evidence": evidence,
         }
-        system_prompt, user_prompt = compose_prompt("persona_simulation.md", json.dumps(context, ensure_ascii=False))
+        system_prompt, user_prompt = compose_prompt("persona_simulation.md", json.dumps(context, ensure_ascii=False, default=str))
         try:
             result = await self._chat_json(system_prompt=system_prompt, user_prompt=user_prompt)
         except Exception:
