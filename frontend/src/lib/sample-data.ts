@@ -1,0 +1,120 @@
+import { BenchmarkItem, ChangeItem, Opportunity, ThemeCount } from "@/lib/types";
+
+export const seededBenchmarkItems: BenchmarkItem[] = [
+  {
+    id: "seed-1",
+    competitor: "Nvidia",
+    role: "Developer",
+    partner_type: "ISV",
+    journey_stage: "learn / certify",
+    theme: "technical enablement",
+    signal_type: "explicit announcement",
+    importance_score: 0.88,
+    confidence_score: 0.72,
+    source_url: "https://www.crn.com/example",
+    evidence_text: "Nvidia announced updated partner technical enablement track with faster certification paths.",
+  },
+  {
+    id: "seed-2",
+    competitor: "Intel",
+    role: "Admin / Operations",
+    partner_type: "Large OEM",
+    journey_stage: "claim incentives",
+    theme: "admin burden",
+    signal_type: "community complaint",
+    importance_score: 0.83,
+    confidence_score: 0.69,
+    source_url: "https://reddit.com/r/hardware",
+    evidence_text: "Partners mention incentive claim workflow complexity and inconsistent requirements.",
+  },
+  {
+    id: "seed-3",
+    competitor: "AMD",
+    role: "Sales",
+    partner_type: "SI",
+    journey_stage: "co-sell / co-market",
+    theme: "co-marketing",
+    signal_type: "historical change",
+    importance_score: 0.79,
+    confidence_score: 0.66,
+    source_url: "https://web.archive.org",
+    evidence_text: "AMD partner portal refreshed campaign asset discoverability and incentive visibility.",
+  },
+  {
+    id: "seed-4",
+    competitor: "Qualcomm",
+    role: "Product / Business Lead",
+    partner_type: "Smaller OEM",
+    journey_stage: "evaluate",
+    theme: "program clarity",
+    signal_type: "public evidence",
+    importance_score: 0.74,
+    confidence_score: 0.61,
+    source_url: "https://www.qualcomm.com",
+    evidence_text: "Qualcomm partner program page emphasizes tier criteria and guided enrollment workflows.",
+  },
+];
+
+export const seededChanges: ChangeItem[] = [
+  {
+    id: "chg-1",
+    competitor: "Nvidia",
+    change_summary: "Certification messaging shifted toward accelerated onboarding outcomes.",
+    significance_score: 0.81,
+    detected_at: "2026-03-10T14:20:00Z",
+  },
+  {
+    id: "chg-2",
+    competitor: "AMD",
+    change_summary: "Co-marketing asset discovery taxonomy was simplified in portal navigation.",
+    significance_score: 0.74,
+    detected_at: "2026-03-08T09:35:00Z",
+  },
+  {
+    id: "chg-3",
+    competitor: "Intel",
+    change_summary: "Incentive claims documentation updated with expanded requirements.",
+    significance_score: 0.69,
+    detected_at: "2026-03-07T18:10:00Z",
+  },
+];
+
+export const seededThemes: ThemeCount[] = [
+  { theme: "technical enablement", count: 8 },
+  { theme: "admin burden", count: 7 },
+  { theme: "program clarity", count: 6 },
+  { theme: "co-marketing", count: 5 },
+];
+
+export const seededOpportunities: Opportunity[] = [
+  {
+    title: "Simplify incentive claim workflows",
+    theme: "admin burden",
+    journey_stage: "claim incentives",
+    role: "Admin / Operations",
+    frequency: 12,
+    priority_score: 0.89,
+    why_now: "High-frequency complaints across OEM and SI channels.",
+    expected_partner_impact: "Lower operational overhead and faster reimbursement cycles.",
+  },
+  {
+    title: "Accelerate technical enablement onboarding",
+    theme: "technical enablement",
+    journey_stage: "learn / certify",
+    role: "Developer",
+    frequency: 9,
+    priority_score: 0.84,
+    why_now: "Competitor certification velocity is increasing.",
+    expected_partner_impact: "Improved developer activation and solution readiness.",
+  },
+  {
+    title: "Improve partner program clarity by role",
+    theme: "program clarity",
+    journey_stage: "evaluate",
+    role: "Product / Business Lead",
+    frequency: 8,
+    priority_score: 0.8,
+    why_now: "Ambiguous tiering and entry criteria are recurring barriers.",
+    expected_partner_impact: "Higher conversion from evaluate to enroll.",
+  },
+];

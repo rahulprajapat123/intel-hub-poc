@@ -1,0 +1,263 @@
+{
+  "name": "Intel Hub - SEC EDGAR Data Fetcher",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "run_id",
+              "value": "={{ $execution.id }}"
+            },
+            {
+              "name": "timestamp",
+              "value": "={{ $now.toISO() }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-context",
+      "name": "Set Context",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.3,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://your-backend-url.com/ingest/source",
+        "authentication": "none",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"source_name\": \"sec_edgar\",\n  \"source_type\": \"regulatory\",\n  \"payload\": {\n    \"company\": \"intel\",\n    \"filing_type\": \"10-K\",\n    \"limit\": 5\n  }\n}",
+        "options": {}
+      },
+      "id": "fetch-intel",
+      "name": "Fetch Intel 10-K",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        680,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://your-backend-url.com/ingest/source",
+        "authentication": "none",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"source_name\": \"sec_edgar\",\n  \"source_type\": \"regulatory\",\n  \"payload\": {\n    \"company\": \"amd\",\n    \"filing_type\": \"8-K\",\n    \"limit\": 10\n  }\n}",
+        "options": {}
+      },
+      "id": "fetch-amd",
+      "name": "Fetch AMD 8-K",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        680,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://your-backend-url.com/ingest/source",
+        "authentication": "none",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"source_name\": \"sec_edgar\",\n  \"source_type\": \"regulatory\",\n  \"payload\": {\n    \"company\": \"nvidia\",\n    \"filing_type\": \"10-Q\",\n    \"limit\": 4\n  }\n}",
+        "options": {}
+      },
+      "id": "fetch-nvidia",
+      "name": "Fetch Nvidia 10-Q",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        680,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://your-backend-url.com/ingest/source",
+        "authentication": "none",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"source_name\": \"sec_edgar\",\n  \"source_type\": \"regulatory\",\n  \"payload\": {\n    \"company\": \"qualcomm\",\n    \"limit\": 10\n  }\n}",
+        "options": {}
+      },
+      "id": "fetch-qualcomm",
+      "name": "Fetch Qualcomm Filings",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        680,
+        540
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      },
+      "id": "merge-results",
+      "name": "Merge Results",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2.1,
+      "position": [
+        900,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://your-backend-url.com/n8n/webhook/daily-monitoring",
+        "authentication": "none",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"run_id\": \"{{ $node[\"Set Context\"].json[\"run_id\"] }}\",\n  \"workflow_name\": \"sec-edgar-fetcher\",\n  \"trigger_source\": \"n8n-schedule\",\n  \"status\": \"completed\",\n  \"timestamp\": \"{{ $node[\"Set Context\"].json[\"timestamp\"] }}\",\n  \"stats\": {\n    \"intel_records\": {{ $node[\"Fetch Intel 10-K\"].json[\"records_created\"] || 0 }},\n    \"amd_records\": {{ $node[\"Fetch AMD 8-K\"].json[\"records_created\"] || 0 }},\n    \"nvidia_records\": {{ $node[\"Fetch Nvidia 10-Q\"].json[\"records_created\"] || 0 }},\n    \"qualcomm_records\": {{ $node[\"Fetch Qualcomm Filings\"].json[\"records_created\"] || 0 }}\n  }\n}",
+        "options": {}
+      },
+      "id": "log-results",
+      "name": "Log to Backend",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1120,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Context": {
+      "main": [
+        [
+          {
+            "node": "Fetch Intel 10-K",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch AMD 8-K",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch Nvidia 10-Q",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch Qualcomm Filings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Intel 10-K": {
+      "main": [
+        [
+          {
+            "node": "Merge Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch AMD 8-K": {
+      "main": [
+        [
+          {
+            "node": "Merge Results",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Fetch Nvidia 10-Q": {
+      "main": [
+        [
+          {
+            "node": "Merge Results",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Fetch Qualcomm Filings": {
+      "main": [
+        [
+          {
+            "node": "Merge Results",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Merge Results": {
+      "main": [
+        [
+          {
+            "node": "Log to Backend",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2026-03-17T00:00:00.000Z",
+  "versionId": "1"
+}

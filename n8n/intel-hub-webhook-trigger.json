@@ -1,0 +1,113 @@
+{
+  "name": "Intel Hub - Manual Trigger Webhook",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "intel-hub-trigger",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        300
+      ],
+      "webhookId": "intel-hub-trigger"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Extract parameters from webhook body\nconst body = $input.item.json.body || {};\nconst company = body.company || 'intel';\nconst filingType = body.filing_type || '10-K';\nconst limit = body.limit || 5;\n\nreturn [\n  {\n    json: {\n      company,\n      filing_type: filingType,\n      limit,\n      run_id: $execution.id,\n      timestamp: new Date().toISOString()\n    }\n  }\n];"
+      },
+      "id": "parse-input",
+      "name": "Parse Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://your-backend-url.com/ingest/source",
+        "authentication": "none",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"source_name\": \"sec_edgar\",\n  \"source_type\": \"regulatory\",\n  \"payload\": {\n    \"company\": \"{{ $json.company }}\",\n    \"filing_type\": \"{{ $json.filing_type }}\",\n    \"limit\": {{ $json.limit }}\n  }\n}",
+        "options": {}
+      },
+      "id": "fetch-sec-data",
+      "name": "Fetch SEC Data",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        680,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"status\": \"success\",\n  \"message\": \"SEC EDGAR data fetched successfully\",\n  \"run_id\": \"{{ $node[\"Parse Input\"].json.run_id }}\",\n  \"company\": \"{{ $node[\"Parse Input\"].json.company }}\",\n  \"filing_type\": \"{{ $node[\"Parse Input\"].json.filing_type }}\",\n  \"records_created\": {{ $json.records_created || 0 }},\n  \"timestamp\": \"{{ $node[\"Parse Input\"].json.timestamp }}\"\n}",
+        "options": {}
+      },
+      "id": "webhook-response",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        900,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Parse Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Input": {
+      "main": [
+        [
+          {
+            "node": "Fetch SEC Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch SEC Data": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": " 2026-03-17T00:00:00.000Z",
+  "versionId": "1"
+}

@@ -1,0 +1,330 @@
+[{
+  "url": "https://www.intel.com/",
+  "status": "new",
+  "lastChecked": "2026-03-16T18:42:26.350Z",
+  "previousChecked": null,
+  "contentHash": "8b900ec89c56efc58d7e81474a955728a2f40f01588358450ad1dc0f20a721a3",
+  "changes": {
+    "addedText": [],
+    "removedText": [],
+    "summary": "First snapshot captured. Changes will be reported on next run."
+  }
+},
+{
+  "url": "https://www.intel.com/content/www/us/en/partner-alliance/overview.html",
+  "status": "new",
+  "lastChecked": "2026-03-16T18:42:27.759Z",
+  "previousChecked": null,
+  "contentHash": "636d4ee6b0f2a6b0ccea0af07261bbb58253de83bbf54f51bf44dbbdea283520",
+  "changes": {
+    "addedText": [],
+    "removedText": [],
+    "summary": "First snapshot captured. Changes will be reported on next run."
+  }
+},
+{
+  "url": "https://www.intel.com/content/www/us/en/partner-alliance/program.html",
+  "status": "new",
+  "lastChecked": "2026-03-16T18:42:27.995Z",
+  "previousChecked": null,
+  "contentHash": "636d4ee6b0f2a6b0ccea0af07261bbb58253de83bbf54f51bf44dbbdea283520",
+  "changes": {
+    "addedText": [],
+    "removedText": [],
+    "summary": "First snapshot captured. Changes will be reported on next run."
+  }
+},
+{
+  "url": "https://www.intel.com/content/www/us/en/developer/overview.html",
+  "status": "new",
+  "lastChecked": "2026-03-16T18:42:30.248Z",
+  "previousChecked": null,
+  "contentHash": "abf0a7ce1cab4fe54695c68a2a7049ad47319df05ef1645704c6d5b8418edc7f",
+  "changes": {
+    "addedText": [],
+    "removedText": [],
+    "summary": "First snapshot captured. Changes will be reported on next run."
+  }
+},
+{
+  "url": "https://www.intel.com/content/www/us/en/newsroom/home.html",
+  "status": "new",
+  "lastChecked": "2026-03-16T18:42:30.576Z",
+  "previousChecked": null,
+  "contentHash": "0d671ec373674b71470dd7c6a5224d7b4b4e35c27f3d4edb44c33d8d4f76d490",
+  "changes": {
+    "addedText": [],
+    "removedText": [],
+    "summary": "First snapshot captured. Changes will be reported on next run."
+  }
+},
+{
+  "url": "https://www.amd.com/",
+  "status": "error",
+  "lastChecked": "2026-03-16T18:42:31.665Z",
+  "previousChecked": null,
+  "contentHash": "",
+  "changes": null,
+  "errorMessage": "Fetch failed: This operation was aborted"
+},
+{
+  "url": "https://www.amd.com/en/partner",
+  "status": "error",
+  "lastChecked": "2026-03-16T18:43:01.667Z",
+  "previousChecked": null,
+  "contentHash": "",
+  "changes": null,
+  "errorMessage": "Fetch failed: This operation was aborted"
+},
+{
+  "url": "https://www.amd.com/en/developer",
+  "status": "error",
+  "lastChecked": "2026-03-16T18:43:31.669Z",
+  "previousChecked": null,
+  "contentHash": "",
+  "changes": null,
+  "errorMessage": "Fetch failed: This operation was aborted"
+},
+{
+  "url": "https://www.amd.com/en/blogs",
+  "status": "error",
+  "lastChecked": "2026-03-16T18:44:01.670Z",
+  "previousChecked": null,
+  "contentHash": "",
+  "changes": null,
+  "errorMessage": "Fetch failed: This operation was aborted"
+},
+{
+  "url": "https://www.amd.com/en/newsroom",
+  "status": "error",
+  "lastChecked": "2026-03-16T18:44:31.670Z",
+  "previousChecked": null,
+  "contentHash": "",
+  "changes": null,
+  "errorMessage": "Fetch failed: This operation was aborted"
+},
+{
+  "url": "https://www.nvidia.com/",
+  "status": "new",
+  "lastChecked": "2026-03-16T18:45:01.672Z",
+  "previousChecked": null,
+  "contentHash": "d9984f90d676839ea3cdf34e83c8531f9dc617c5a17925051aca62e455b6764a",
+  "changes": {
+    "addedText": [],
+    "removedText": [],
+    "summary": "First snapshot captured. Changes will be reported on next run."
+  }
+},
+{
+  "url": "https://www.nvidia.com/en-us/about-nvidia/partners/",
+  "status": "new",
+  "lastChecked": "2026-03-16T18:45:05.257Z",
+  "previousChecked": null,
+  "contentHash": "5ceb70e87f027d9a7fcf613f57e763fab2575fa15dd94c034f524e28dbd1e8b6",
+  "changes": {
+    "addedText": [],
+    "removedText": [],
+    "summary": "First snapshot captured. Changes will be reported on next run."
+  }
+},
+{
+  "url": "https://www.nvidia.com/en-us/training/",
+  "status": "new",
+  "lastChecked": "2026-03-16T18:45:07.420Z",
+  "previousChecked": null,
+  "contentHash": "3e3aebd8c4429e15ae271ba6785604234d7cbfdd4ef1f3e164586190f9c7d081",
+  "changes": {
+    "addedText": [],
+    "removedText": [],
+    "summary": "First snapshot captured. Changes will be reported on next run."
+  }
+},
+{
+  "url": "https://developer.nvidia.com/",
+  "status": "new",
+  "lastChecked": "2026-03-16T18:45:09.305Z",
+  "previousChecked": null,
+  "contentHash": "ecb7b7720c694860a32389633e095a38a74d6511c56cb9be6c877acfb9709048",
+  "changes": {
+    "addedText": [],
+    "removedText": [],
+    "summary": "First snapshot captured. Changes will be reported on next run."
+  }
+},
+{
+  "url": "https://nvidianews.nvidia.com/",
+  "status": "new",
+  "lastChecked": "2026-03-16T18:45:09.753Z",
+  "previousChecked": null,
+  "contentHash": "ec70af9422ba3fdb398ecc68b02f7d472ee242383ee95fe4bba3d7a91484cd43",
+  "changes": {
+    "addedText": [],
+    "removedText": [],
+    "summary": "First snapshot captured. Changes will be reported on next run."
+  }
+},
+{
+  "url": "https://www.qualcomm.com/",
+  "status": "new",
+  "lastChecked": "2026-03-16T18:45:10.168Z",
+  "previousChecked": null,
+  "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "changes": {
+    "addedText": [],
+    "removedText": [],
+    "summary": "First snapshot captured. Changes will be reported on next run."
+  }
+},
+{
+  "url": "https://www.qualcomm.com/company/partners",
+  "status": "error",
+  "lastChecked": "2026-03-16T18:45:10.373Z",
+  "previousChecked": null,
+  "contentHash": "",
+  "changes": null,
+  "errorMessage": "HTTP 404 Not Found"
+},
+{
+  "url": "https://developer.qualcomm.com/",
+  "status": "new",
+  "lastChecked": "2026-03-16T18:45:10.538Z",
+  "previousChecked": null,
+  "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "changes": {
+    "addedText": [],
+    "removedText": [],
+    "summary": "First snapshot captured. Changes will be reported on next run."
+  }
+},
+{
+  "url": "https://www.qualcomm.com/news",
+  "status": "new",
+  "lastChecked": "2026-03-16T18:45:10.846Z",
+  "previousChecked": null,
+  "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "changes": {
+    "addedText": [],
+    "removedText": [],
+    "summary": "First snapshot captured. Changes will be reported on next run."
+  }
+},
+{
+  "url": "https://aws.amazon.com/partners/",
+  "status": "new",
+  "lastChecked": "2026-03-16T18:45:11.093Z",
+  "previousChecked": null,
+  "contentHash": "44f49244a0133a2af19d01343ce9f6136541f5d686b5193a6244203949b28da7",
+  "changes": {
+    "addedText": [],
+    "removedText": [],
+    "summary": "First snapshot captured. Changes will be reported on next run."
+  }
+},
+{
+  "url": "https://partner.microsoft.com/",
+  "status": "error",
+  "lastChecked": "2026-03-16T18:45:11.865Z",
+  "previousChecked": null,
+  "contentHash": "",
+  "changes": null,
+  "errorMessage": "Fetch failed: fetch failed"
+},
+{
+  "url": "https://cloud.google.com/partners",
+  "status": "new",
+  "lastChecked": "2026-03-16T18:45:11.899Z",
+  "previousChecked": null,
+  "contentHash": "a4f9dd48287133deadb9be9b7802849e0008493403f93d7d3339328e25a9e94d",
+  "changes": {
+    "addedText": [],
+    "removedText": [],
+    "summary": "First snapshot captured. Changes will be reported on next run."
+  }
+},
+{
+  "url": "https://www.dell.com/en-us/partner",
+  "status": "new",
+  "lastChecked": "2026-03-16T18:45:14.837Z",
+  "previousChecked": null,
+  "contentHash": "738cd6aed7cd68bce1437170efb1d4dfa66110ef5fac0467e831791c3a00f9be",
+  "changes": {
+    "addedText": [],
+    "removedText": [],
+    "summary": "First snapshot captured. Changes will be reported on next run."
+  }
+},
+{
+  "url": "https://www.hpe.com/us/en/partners.html",
+  "status": "error",
+  "lastChecked": "2026-03-16T18:45:15.701Z",
+  "previousChecked": null,
+  "contentHash": "",
+  "changes": null,
+  "errorMessage": "Fetch failed: This operation was aborted"
+},
+{
+  "url": "https://www.lenovo.com/us/en/servers-storage/partners/",
+  "status": "error",
+  "lastChecked": "2026-03-16T18:45:45.702Z",
+  "previousChecked": null,
+  "contentHash": "",
+  "changes": null,
+  "errorMessage": "Fetch failed: This operation was aborted"
+},
+{
+  "url": "https://www.cisco.com/c/en/us/partners.html",
+  "status": "new",
+  "lastChecked": "2026-03-16T18:46:15.704Z",
+  "previousChecked": null,
+  "contentHash": "dd940bd8f95a19e861118f00524b57832fc83754abd3197dfbb4f7d5b199b92e",
+  "changes": {
+    "addedText": [],
+    "removedText": [],
+    "summary": "First snapshot captured. Changes will be reported on next run."
+  }
+},
+{
+  "url": "https://www.redhat.com/en/partners",
+  "status": "new",
+  "lastChecked": "2026-03-16T18:46:17.084Z",
+  "previousChecked": null,
+  "contentHash": "1c02c0d51d2228f0eb2f6026275d2cf524eabc0db2a8ca4ea088a08421894a53",
+  "changes": {
+    "addedText": [],
+    "removedText": [],
+    "summary": "First snapshot captured. Changes will be reported on next run."
+  }
+},
+{
+  "url": "https://www.supermicro.com/",
+  "status": "new",
+  "lastChecked": "2026-03-16T18:46:19.181Z",
+  "previousChecked": null,
+  "contentHash": "23766e1f1ba430c68c35657de350b56a1c0579420b5239927e022deb6c8b8037",
+  "changes": {
+    "addedText": [],
+    "removedText": [],
+    "summary": "First snapshot captured. Changes will be reported on next run."
+  }
+},
+{
+  "url": "https://www.broadcom.com/partners",
+  "status": "new",
+  "lastChecked": "2026-03-16T18:46:19.942Z",
+  "previousChecked": null,
+  "contentHash": "ce0e31d5a0f89fcf1e18cd9a3137876f9474104a75fa6c1dbd96f61a752be7bd",
+  "changes": {
+    "addedText": [],
+    "removedText": [],
+    "summary": "First snapshot captured. Changes will be reported on next run."
+  }
+},
+{
+  "url": "https://www.vmware.com/partners.html",
+  "status": "error",
+  "lastChecked": "2026-03-16T18:46:21.432Z",
+  "previousChecked": null,
+  "contentHash": "",
+  "changes": null,
+  "errorMessage": "HTTP 404 Not Found"
+}]

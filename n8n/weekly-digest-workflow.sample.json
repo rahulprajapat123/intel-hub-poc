@@ -1,0 +1,21 @@
+{
+  "name": "weekly-digest-generation-v1",
+  "description": "Weekly digest from backend reports and opportunity ranking",
+  "nodes": [
+    {"id": "1", "name": "Cron Weekly", "type": "n8n-nodes-base.cron", "parameters": {"triggerTimes": [{"weekday": "monday", "hour": 8, "minute": 0}] }},
+    {"id": "2", "name": "Run Radar", "type": "n8n-nodes-base.httpRequest", "parameters": {"url": "={{$env.BACKEND_BASE_URL}}/radar/run", "method": "POST"}},
+    {"id": "3", "name": "Run Journey", "type": "n8n-nodes-base.httpRequest", "parameters": {"url": "={{$env.BACKEND_BASE_URL}}/journey/run", "method": "POST"}},
+    {"id": "4", "name": "Generate Benchmark Report", "type": "n8n-nodes-base.httpRequest", "parameters": {"url": "={{$env.BACKEND_BASE_URL}}/reports/benchmark", "method": "GET"}},
+    {"id": "5", "name": "Fetch Markdown", "type": "n8n-nodes-base.httpRequest", "parameters": {"url": "={{$env.BACKEND_BASE_URL}}/reports/latest/markdown", "method": "GET"}},
+    {"id": "6", "name": "Fetch CSV", "type": "n8n-nodes-base.httpRequest", "parameters": {"url": "={{$env.BACKEND_BASE_URL}}/reports/latest/csv", "method": "GET"}},
+    {"id": "7", "name": "Fetch Opportunities", "type": "n8n-nodes-base.httpRequest", "parameters": {"url": "={{$env.BACKEND_BASE_URL}}/reports/opportunities?limit=15", "method": "GET"}},
+    {"id": "8", "name": "Log Weekly Run", "type": "n8n-nodes-base.httpRequest", "parameters": {"url": "={{$env.BACKEND_BASE_URL}}/n8n/webhook/weekly-digest", "method": "POST", "jsonParameters": true, "bodyParametersJson": "={\"run_id\":$execution.id,\"workflow_name\":\"weekly-intelligence-digest\",\"trigger_source\":\"cron\",\"status\":\"completed\",\"started_at\":$now,\"stats\":{\"opportunities_count\":$node[\"Fetch Opportunities\"].json[\"opportunities\"].length}}"}}
+  ],
+  "connections": {
+    "Cron Weekly": {"main": [[{"node": "Run Radar", "type": "main", "index": 0}]]},
+    "Run Radar": {"main": [[{"node": "Run Journey", "type": "main", "index": 0}]]},
+    "Run Journey": {"main": [[{"node": "Generate Benchmark Report", "type": "main", "index": 0}]]},
+    "Generate Benchmark Report": {"main": [[{"node": "Fetch Markdown", "type": "main", "index": 0}, {"node": "Fetch CSV", "type": "main", "index": 0}, {"node": "Fetch Opportunities", "type": "main", "index": 0}]]},
+    "Fetch Opportunities": {"main": [[{"node": "Log Weekly Run", "type": "main", "index": 0}]]}
+  }
+}

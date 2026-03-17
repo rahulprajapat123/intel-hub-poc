@@ -1,0 +1,19 @@
+{
+  "name": "community-signal-collection-v1",
+  "description": "Collect Reddit + manual imports then classify and refresh signals",
+  "nodes": [
+    {"id": "1", "name": "Cron Daily Noon", "type": "n8n-nodes-base.cron", "parameters": {"triggerTimes": [{"hour": 12, "minute": 0}] }},
+    {"id": "2", "name": "Ingest Reddit Hardware", "type": "n8n-nodes-base.httpRequest", "parameters": {"url": "={{$env.BACKEND_BASE_URL}}/ingest/reddit", "method": "POST", "jsonParameters": true, "bodyParametersJson": "={\"source_type\":\"community\",\"payload\":{\"subreddit\":\"hardware\",\"listing\":\"top\",\"limit\":25,\"time_filter\":\"week\"}}"}},
+    {"id": "3", "name": "Ingest Reddit Sysadmin", "type": "n8n-nodes-base.httpRequest", "parameters": {"url": "={{$env.BACKEND_BASE_URL}}/ingest/reddit", "method": "POST", "jsonParameters": true, "bodyParametersJson": "={\"source_type\":\"community\",\"payload\":{\"subreddit\":\"sysadmin\",\"listing\":\"new\",\"limit\":20}}"}},
+    {"id": "4", "name": "Classify Recent", "type": "n8n-nodes-base.httpRequest", "parameters": {"url": "={{$env.BACKEND_BASE_URL}}/classify", "method": "POST", "jsonParameters": true, "bodyParametersJson": "={\"run_recent\":true,\"limit\":60}"}},
+    {"id": "5", "name": "Fetch Signals", "type": "n8n-nodes-base.httpRequest", "parameters": {"url": "={{$env.BACKEND_BASE_URL}}/signals", "method": "GET"}},
+    {"id": "6", "name": "Log Community Run", "type": "n8n-nodes-base.httpRequest", "parameters": {"url": "={{$env.BACKEND_BASE_URL}}/n8n/webhook/community-signals", "method": "POST", "jsonParameters": true, "bodyParametersJson": "={\"run_id\":$execution.id,\"workflow_name\":\"community-signals\",\"trigger_source\":\"cron\",\"status\":\"completed\",\"started_at\":$now}"}}
+  ],
+  "connections": {
+    "Cron Daily Noon": {"main": [[{"node": "Ingest Reddit Hardware", "type": "main", "index": 0}, {"node": "Ingest Reddit Sysadmin", "type": "main", "index": 0}]]},
+    "Ingest Reddit Hardware": {"main": [[{"node": "Classify Recent", "type": "main", "index": 0}]]},
+    "Ingest Reddit Sysadmin": {"main": [[{"node": "Classify Recent", "type": "main", "index": 0}]]},
+    "Classify Recent": {"main": [[{"node": "Fetch Signals", "type": "main", "index": 0}]]},
+    "Fetch Signals": {"main": [[{"node": "Log Community Run", "type": "main", "index": 0}]]}
+  }
+}

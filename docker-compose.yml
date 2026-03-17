@@ -1,0 +1,83 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: intel_hub_postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-intel}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-intel}
+      POSTGRES_DB: ${POSTGRES_DB:-intel_hub}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-intel} -d ${POSTGRES_DB:-intel_hub}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: intel_hub_backend
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://intel:intel@postgres:5432/intel_hub
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+      - ./data:/data
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: intel_hub_frontend
+    env_file:
+      - .env
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8000}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+
+  # n8n service commented out - using cloud n8n instance
+  # n8n:
+  #   image: n8nio/n8n:latest
+  #   container_name: intel_hub_n8n
+  #   ports:
+  #     - "5678:5678"
+  #   env_file:
+  #     - .env
+  #   environment:
+  #     N8N_HOST: localhost
+  #     N8N_PORT: 5678
+  #     N8N_PROTOCOL: http
+  #     WEBHOOK_URL: http://localhost:5678
+  #     N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+  #     BACKEND_BASE_URL: ${BACKEND_BASE_URL:-http://backend:8000}
+  #     APIFY_API_TOKEN: ${APIFY_API_TOKEN:-}
+  #     APIFY_ACTOR_ID_COMPETITOR: ${APIFY_ACTOR_ID_COMPETITOR:-}
+  #     APIFY_ACTOR_ID_CRAWL: ${APIFY_ACTOR_ID_CRAWL:-}
+  #     GOOGLE_ALERTS_RSS_URL: ${GOOGLE_ALERTS_RSS_URL:-}
+  #     TALKWALKER_RSS_URL: ${TALKWALKER_RSS_URL:-}
+  #     CRN_FEED_URL: ${CRN_FEED_URL:-}
+  #     N8N_ALERT_WEBHOOK: ${N8N_ALERT_WEBHOOK:-}
+  #   volumes:
+  #     - n8n_data:/home/node/.n8n
+  #   depends_on:
+  #     - backend
+
+volumes:
+  pgdata:
+  n8n_data:

@@ -1,0 +1,27 @@
+{
+  "name": "daily-competitor-monitoring-v1",
+  "description": "Daily monitoring of alerts/news/scrapers + normalize/classify/radar",
+  "nodes": [
+    {"id": "1", "name": "Cron Daily", "type": "n8n-nodes-base.cron", "parameters": {"triggerTimes": [{"hour": 6, "minute": 0}] }},
+    {"id": "2", "name": "Set Context", "type": "n8n-nodes-base.set", "parameters": {"values": {"string": [{"name": "run_id", "value": "={{$execution.id}}"}]}}},
+    {"id": "3", "name": "Fetch Google Alerts RSS", "type": "n8n-nodes-base.httpRequest", "parameters": {"url": "={{$env.GOOGLE_ALERTS_RSS_URL}}", "method": "GET"}},
+    {"id": "4", "name": "Ingest Google Alerts", "type": "n8n-nodes-base.httpRequest", "parameters": {"url": "={{$env.BACKEND_BASE_URL}}/ingest/source", "method": "POST", "jsonParameters": true, "bodyParametersJson": "={\"source_name\":\"google_alerts\",\"source_type\":\"alert\",\"payload\":{\"rss_xml\":$json[\"body\"]}}"}},
+    {"id": "5", "name": "Fetch Talkwalker RSS", "type": "n8n-nodes-base.httpRequest", "parameters": {"url": "={{$env.TALKWALKER_RSS_URL}}", "method": "GET"}},
+    {"id": "6", "name": "Ingest Talkwalker", "type": "n8n-nodes-base.httpRequest", "parameters": {"url": "={{$env.BACKEND_BASE_URL}}/ingest/source", "method": "POST", "jsonParameters": true, "bodyParametersJson": "={\"source_name\":\"talkwalker_alerts\",\"source_type\":\"alert\",\"payload\":{\"rss_xml\":$json[\"body\"]}}"}},
+    {"id": "7", "name": "Trigger Apify", "type": "n8n-nodes-base.httpRequest", "parameters": {"url": "={{$env.BACKEND_BASE_URL}}/ingest/apify", "method": "POST", "jsonParameters": true, "bodyParametersJson": "={\"source_type\":\"api\",\"payload\":{\"actor_id\":$env.APIFY_ACTOR_ID_COMPETITOR,\"max_items\":100}}"}},
+    {"id": "8", "name": "Classify Recent", "type": "n8n-nodes-base.httpRequest", "parameters": {"url": "={{$env.BACKEND_BASE_URL}}/classify", "method": "POST", "jsonParameters": true, "bodyParametersJson": "={\"run_recent\":true,\"limit\":60}"}},
+    {"id": "9", "name": "Run Radar", "type": "n8n-nodes-base.httpRequest", "parameters": {"url": "={{$env.BACKEND_BASE_URL}}/radar/run", "method": "POST"}},
+    {"id": "10", "name": "Log Daily Run", "type": "n8n-nodes-base.httpRequest", "parameters": {"url": "={{$env.BACKEND_BASE_URL}}/n8n/webhook/daily-monitoring", "method": "POST", "jsonParameters": true, "bodyParametersJson": "={\"run_id\":$node[\"Set Context\"].json[\"run_id\"],\"workflow_name\":\"daily-competitor-monitoring\",\"trigger_source\":\"cron\",\"status\":\"completed\",\"started_at\":$now,\"stats\":{\"records_classified\":$node[\"Classify Recent\"].json[\"updated_count\"],\"radar_events_generated\":$node[\"Run Radar\"].json[\"generated_events\"]}}"}}
+  ],
+  "connections": {
+    "Cron Daily": {"main": [[{"node": "Set Context", "type": "main", "index": 0}]]},
+    "Set Context": {"main": [[{"node": "Fetch Google Alerts RSS", "type": "main", "index": 0}, {"node": "Fetch Talkwalker RSS", "type": "main", "index": 0}, {"node": "Trigger Apify", "type": "main", "index": 0}]]},
+    "Fetch Google Alerts RSS": {"main": [[{"node": "Ingest Google Alerts", "type": "main", "index": 0}]]},
+    "Fetch Talkwalker RSS": {"main": [[{"node": "Ingest Talkwalker", "type": "main", "index": 0}]]},
+    "Ingest Google Alerts": {"main": [[{"node": "Classify Recent", "type": "main", "index": 0}]]},
+    "Ingest Talkwalker": {"main": [[{"node": "Classify Recent", "type": "main", "index": 0}]]},
+    "Trigger Apify": {"main": [[{"node": "Classify Recent", "type": "main", "index": 0}]]},
+    "Classify Recent": {"main": [[{"node": "Run Radar", "type": "main", "index": 0}]]},
+    "Run Radar": {"main": [[{"node": "Log Daily Run", "type": "main", "index": 0}]]}
+  }
+}

@@ -1,0 +1,4 @@
+source_name,source_type,source_url,competitor,partner_type,role,journey_stage,theme,signal_type,evidence_strength,evidence_text
+crn,news,https://www.crn.com/example,Nvidia,ISV,Developer,learn / certify,technical enablement,explicit announcement,medium,"Nvidia announced updated partner technical enablement track with faster certification paths."
+reddit_praw,community,https://reddit.com/r/hardware,Intel,Large OEM,Admin / Operations,claim incentives,admin burden,community complaint,medium,"Partners mention incentive claim workflow complexity and inconsistent requirements."
+wayback,historical,https://web.archive.org,AMD,SI,Sales,co-sell / co-market,co-marketing,historical change,medium,"AMD partner portal refreshed campaign asset discoverability and incentive visibility."

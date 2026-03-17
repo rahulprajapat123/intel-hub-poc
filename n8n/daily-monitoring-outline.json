@@ -1,0 +1,22 @@
+{
+  "name": "daily-competitor-monitoring-outline",
+  "nodes": [
+    {"id": "1", "name": "Cron Daily", "type": "n8n-nodes-base.cron"},
+    {"id": "2", "name": "Fetch Talkwalker RSS", "type": "n8n-nodes-base.httpRequest", "params": {"url": "{{$env.TALKWALKER_RSS_URL}}"}},
+    {"id": "3", "name": "Trigger Apify", "type": "n8n-nodes-base.httpRequest", "params": {"url": "https://api.apify.com/v2/actor-tasks/.../runs", "auth": "token"}},
+    {"id": "4", "name": "Ingest Source", "type": "n8n-nodes-base.httpRequest", "params": {"url": "http://backend:8000/ingest/source", "method": "POST"}},
+    {"id": "5", "name": "Normalize", "type": "n8n-nodes-base.httpRequest", "params": {"url": "http://backend:8000/normalize", "method": "POST"}},
+    {"id": "6", "name": "Classify", "type": "n8n-nodes-base.httpRequest", "params": {"url": "http://backend:8000/classify", "method": "POST"}},
+    {"id": "7", "name": "Radar Run", "type": "n8n-nodes-base.httpRequest", "params": {"url": "http://backend:8000/radar/run", "method": "POST"}},
+    {"id": "8", "name": "Log Workflow Run", "type": "n8n-nodes-base.httpRequest", "params": {"url": "http://backend:8000/n8n/webhook/daily-monitoring", "method": "POST"}}
+  ],
+  "connections": {
+    "Cron Daily": ["Fetch Talkwalker RSS", "Trigger Apify"],
+    "Fetch Talkwalker RSS": ["Ingest Source"],
+    "Trigger Apify": ["Ingest Source"],
+    "Ingest Source": ["Normalize"],
+    "Normalize": ["Classify"],
+    "Classify": ["Radar Run"],
+    "Radar Run": ["Log Workflow Run"]
+  }
+}
